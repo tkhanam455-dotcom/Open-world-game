@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+  font-family: "Plus Jakarta Sans", "Noto Sans Bengali", "SolaimanLipi", system-ui, -apple-system, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.touch-none {
+  touch-action: none;
+}
+
+@keyframes deathHeadlineIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-death-headline {
+  animation: deathHeadlineIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.font-display {
+  font-family: "Barlow Condensed", "Impact", "Arial Narrow", "Segoe UI", sans-serif;
+}
+
+@keyframes svLoadSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+.animate-sv-load {
+  animation: svLoadSweep 1.15s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes missionTitleIn {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-mission-title {
+  animation: missionTitleIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes aaaPanelIn {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-aaa-panel {
+  animation: aaaPanelIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Refined AAA range slider */
+input[type="range"].sv-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  outline: none;
+}
+
+input[type="range"].sv-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 2px;
+  background: #d4af37;
+  border: 1px solid #090d14;
+  cursor: pointer;
+}
+
+input[type="range"].sv-slider::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 2px;
+  background: #d4af37;
+  border: 1px solid #090d14;
+  cursor: pointer;
+}
+
+@keyframes svSkylineDrift {
+  0% {
+    transform: scale(1.03) translate3d(0%, 0%, 0);
+  }
+  100% {
+    transform: scale(1.08) translate3d(-1.4%, -0.6%, 0);
+  }
+}
+
+.animate-sv-skyline {
+  will-change: transform;
+  animation: svSkylineDrift 28s ease-in-out infinite alternate;
+}
+
+@keyframes svLogoReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-sv-logo {
+  animation: svLogoReveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes svHazePulse {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+.animate-sv-haze {
+  will-change: transform, opacity;
+  animation: svHazePulse 9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-death-headline,
+  .animate-mission-title,
+  .animate-aaa-panel,
+  .animate-sv-logo {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .animate-sv-skyline,
+  .animate-sv-haze {
+    animation: none;
+    transform: none;
+    opacity: 0.85;
+  }
+
+  .animate-sv-load {
+    animation: none;
+    transform: translateX(80%);
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Dhaka Streets: Bangla Life 3D",
+  "description": "A realistic 3D open-world Bangladesh street life simulator featuring Dhaka neighborhoods, markets, tea stalls, rickshaws, CNGs, dynamic weather, and authentic everyday life.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

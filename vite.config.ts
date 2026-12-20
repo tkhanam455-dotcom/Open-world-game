@@ -6,7 +6,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    base: '/open-world-game/'
+    base: '/open-world-game/',
     plugins: [
       react(),
       tailwindcss(),
